@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4><i class="fas fa-edit"></i> Edit Profile</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="text" name="phone" class="form-control" value="{{ user.phone }}">
+                        </div>
+                        
+                        {% if user.user_type == 'seeker' %}
+                            <div class="mb-3">
+                                <label class="form-label">Skills (comma-separated)</label>
+                                <input type="text" name="skills" class="form-control" value="{{ profile.skills }}">
+                                <small class="text-muted">e.g., Python, Django, JavaScript, React</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Experience (years)</label>
+                                <input type="number" name="experience_years" class="form-control" value="{{ profile.experience_years }}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Education</label>
+                                <textarea name="education" class="form-control" rows="3">{{ profile.education }}</textarea>
+                            </div>
+                            
+                            <!-- RESUME UPLOAD -->
+                            <div class="mb-3">
+                                <label class="form-label">Upload Resume (PDF, DOC, DOCX)</label>
+                                <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+                                {% if profile.resume %}
+                                    <div class="mt-2 p-2 bg-light rounded">
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check-circle"></i> Current Resume Uploaded
+                                        </span>
+                                        <a href="{% url 'accounts:view_resume' user.id %}" target="_blank" class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                        <small class="text-muted d-block mt-1">File: {{ profile.resume.name }}</small>
+                                    </div>
+                                {% else %}
+                                    <small class="text-muted">No resume uploaded yet. Upload a PDF, DOC, or DOCX file.</small>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">LinkedIn URL</label>
+                                <input type="url" name="linkedin_url" class="form-control" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">GitHub URL</label>
+                                <input type="url" name="github_url" class="form-control" value="{{ profile.github_url }}" placeholder="https://github.com/yourusername">
+                            </div>
+                        {% else %}
+                            <div class="mb-3">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" name="company_name" class="form-control" value="{{ profile.company_name }}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Company Description</label>
+                                <textarea name="company_description" class="form-control" rows="3">{{ profile.company_description }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Industry</label>
+                                <input type="text" name="industry" class="form-control" value="{{ profile.industry }}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" name="location" class="form-control" value="{{ profile.location }}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Company Logo</label>
+                                <input type="file" name="company_logo" class="form-control" accept="image/*">
+                                {% if profile.company_logo %}
+                                    <small class="text-muted">Current: {{ profile.company_logo.name }}</small>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

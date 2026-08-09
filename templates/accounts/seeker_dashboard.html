@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Job Seeker Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2><i class="fas fa-user"></i> Job Seeker Dashboard</h2>
+    
+    <h4 class="mt-4">Your Applications</h4>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.job.title }}</td>
+                    <td>{{ application.job.employer.username }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if application.status == 'applied' %}bg-warning
+                            {% elif application.status == 'reviewing' %}bg-info
+                            {% elif application.status == 'hired' %}bg-success
+                            {% elif application.status == 'rejected' %}bg-danger
+                            {% else %}bg-secondary{% endif %}">
+                            {{ application.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ application.applied_at|date:"M d, Y" }}</td>
+                    <td>
+                        <a href="{% url 'jobs:job_detail' application.job.id %}" class="btn btn-sm btn-info">View Job</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center">You haven't applied to any jobs yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

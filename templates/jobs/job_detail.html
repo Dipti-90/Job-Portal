@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>{{ job.title }}</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Employer:</strong> {{ job.employer.username }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+            <p><strong>Posted:</strong> {{ job.created_at|date:"M d, Y" }}</p>
+            <p><strong>Phone:</strong> {{ user.phone|default:"Not provided" }}</p>
+
+            <hr>
+            <h5>Description</h5>
+            <p>{{ job.description }}</p>
+            <h5>Requirements</h5>
+            <p>{{ job.requirements }}</p>
+            
+            {% if user.is_authenticated and user.user_type == 'seeker' %}
+                <a href="{% url 'applications:apply_job' job.id %}" class="btn btn-success">
+                    <i class="fas fa-paper-plane"></i> Apply Now
+                </a>
+            {% endif %}
+            <a href="{% url 'jobs:job_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Delete Application{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4><i class="fas fa-trash"></i> Delete Application</h4>
+                </div>
+                <div class="card-body text-center">
+                    <div class="alert alert-warning">
+                        <h5>Are you sure you want to withdraw your application?</h5>
+                        <p><strong>Job:</strong> {{ application.job.title }}</p>
+                        <p><strong>Company:</strong> {{ application.job.employer.username }}</p>
+                        <p><strong>Status:</strong> {{ application.get_status_display }}</p>
+                        <p class="text-danger">This action cannot be undone!</p>
+                    </div>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Yes, Withdraw
+                            </button>
+                            <a href="{% url 'applications:my_applications' %}" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
